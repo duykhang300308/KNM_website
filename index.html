@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Nhóm UNIQUE</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Layout: sổ tay lớp học, một cột, ảnh dán băng keo, mỗi ảnh giữ tỷ lệ gốc */
+:root{--paper:#f6faf7;--line:#dcebe2;--card:#fff;--ink:#1d2b3a;--muted:#546374;--green:#1f7a5c;--yellow:#ffd966;--coral:#ef7a63;
+--hand:'Patrick Hand',cursive;--body:'Be Vietnam Pro',system-ui,sans-serif;color-scheme:light}
+html{scroll-behavior:smooth}
+body{background:var(--paper) linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 32px;color:var(--ink);font:16px/1.7 var(--body)}
+.wrap{max-width:1040px;margin:auto;padding-inline:max(16px,env(safe-area-inset-left,0px))}
+.note{background:var(--yellow);text-align:center;font-size:13px;padding:6px 16px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:2px solid var(--ink);z-index:5}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;padding-block:10px;align-items:center}
+nav a{color:var(--ink);text-decoration:none;font-size:14px}nav a:hover{color:var(--green)}
+nav b{font:26px var(--hand);color:var(--green);margin-right:auto}
+section{padding-block:48px;scroll-margin-top:70px}
+h1,h2,h3{font-family:var(--hand);font-weight:400;line-height:1.2;margin:0 0 12px}
+h1{font-size:clamp(56px,12vw,112px);color:var(--green)}h2{font-size:40px}h3{font-size:24px;margin:8px 0 0}
+h2 span{background:linear-gradient(transparent 60%,var(--yellow) 60%)}
+p{margin:0 0 12px;max-width:65ch}.muted{color:var(--muted)}
+.hero{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:center}
+.logo{width:84px;height:84px;border:2px dashed var(--green);border-radius:50%;display:grid;place-items:center;font-size:13px;color:var(--green)}
+.pic{display:grid;place-items:center;width:100%;background:repeating-linear-gradient(45deg,#e3efe9 0 12px,#edf5f1 12px 24px);color:var(--muted);font-size:13px;text-align:center}
+.tape{position:relative;background:var(--card);padding:12px;box-shadow:0 6px 18px #1d2b3a1f}
+.tape::before{content:"";position:absolute;width:90px;height:24px;top:-12px;left:calc(50% - 45px);background:#ffd966cc;transform:rotate(-3deg)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{background:var(--card);border:2px solid var(--ink);padding:18px}
+.masonry{columns:3 220px;column-gap:22px}
+button{font:inherit;color:inherit;cursor:pointer}
+.item{display:block;width:100%;break-inside:avoid;margin:0 0 26px;border:0;text-align:left;transition:transform .2s}
+.item:hover{transform:rotate(-1.5deg) translateY(-4px)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:18px;cursor:grab;align-items:center}
+.track.drag{scroll-snap-type:none;cursor:grabbing}
+.slide{flex:0 0 auto;scroll-snap-align:center;border:0;user-select:none;max-width:85%}
+.slide .pic{height:260px;max-width:100%}
+.ctrl{display:flex;gap:10px;justify-content:flex-end}
+.btn{background:var(--card);border:2px solid var(--ink);padding:6px 18px;border-radius:99px}.btn:hover{background:var(--yellow)}
+.doc{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+dialog{border:2px solid var(--ink);padding:22px;width:min(720px,calc(100% - 32px));max-height:85vh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#1d2b3ab3}
+.detail{display:flex;flex-wrap:wrap;gap:22px}.detail>div{flex:1 1 240px;min-width:0}
+.detail .pic{max-height:60vh;margin:auto}
+footer{border-top:2px solid var(--ink);padding-block:24px;background:var(--card);font-size:14px}
+@media(max-width:720px){.hero,.cards3{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.logo{width:110px;height:110px;border:3px solid var(--green);object-fit:cover}
+img{display:block;height:auto}.item img,.hero img.photo,.slide img{width:100%}
+.slide img{width:auto;height:300px;max-width:100%;object-fit:contain}.slide{max-width:100%}
+.cards3 p{font-size:15px}
+#body img{max-width:100%;max-height:72vh;width:auto;margin:auto}
+.detail h2{font-size:32px}.detail p{overflow-wrap:anywhere}
+.pages{display:flex;flex-direction:column;gap:16px;margin-top:20px;max-height:80vh;overflow:auto;border:2px solid var(--ink);background:var(--line);padding:12px}
+.pages img{width:100%;max-width:700px;margin:auto}
+a.btn{text-decoration:none;color:var(--ink)}
+.logo{width:110px;height:110px;border:3px solid var(--green);object-fit:cover}
+img{display:block;height:auto}.item img,.hero img.photo,.slide img{width:100%}
+.slide img{width:auto;height:300px;max-width:100%;object-fit:contain}.slide{max-width:100%}
+.cards3 p{font-size:15px}
+#body img{max-width:100%;max-height:72vh;width:auto;margin:auto}
+.detail h2{font-size:32px}.detail p{overflow-wrap:anywhere}
+.pages{display:flex;flex-direction:column;gap:16px;margin-top:20px;max-height:80vh;overflow:auto;border:2px solid var(--ink);background:var(--line);padding:12px}
+.pages img{width:100%;max-width:700px;margin:auto}
+a.btn{text-decoration:none;color:var(--ink)}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>UNIQUE</b><a href="#about">Về nhóm</a><a href="#members">Thành viên</a><a href="#moments">Hoạt động</a><a href="#outputs">Sản phẩm</a><a href="#record">Biên bản</a></div></nav>
+<main class="wrap">
+<section class="hero"><div><img src="assets/logo.jpg" width="577" height="577" alt="Logo nhóm UNIQUE" class="logo"><h1>UNIQUE</h1><p class="muted">Nhóm sinh viên môn Kỹ năng mềm, Trường Đại học Khoa học Tự nhiên, ĐHQG TP.HCM.</p></div>
+<div class="tape"><img src="assets/anh-nhom.jpg" width="1280" height="960" alt="Ảnh chung nhóm UNIQUE" class="photo"></div></section>
+<section id="about"><h2><span>Về chúng mình</span></h2><div class="cards3"><div class="box"><h3>Chúng mình là ai</h3><p>Unique là nhóm sinh viên thuộc Trường Đại học Khoa học tự nhiên, Đại học Quốc gia Thành phố Hồ Chí Minh, được thành lập trong khuôn khổ môn học Kỹ năng mềm.</p></div><div class="box"><h3>Cùng nhau làm việc</h3><p>Với 6 thành viên, nhóm cùng nhau học tập, trao đổi ý tưởng và thực hiện các dự án nhằm vận dụng kiến thức vào thực tiễn. Thông qua quá trình làm việc nhóm, mỗi thành viên có cơ hội phát huy thế mạnh cá nhân, nâng cao kỹ năng giao tiếp, hợp tác, quản lý thời gian và giải quyết vấn đề.</p></div><div class="box"><h3>Hướng đến</h3><p>Unique hướng đến việc xây dựng một môi trường làm việc nhóm tích cực, nơi các thành viên cùng chia sẻ trách nhiệm, tôn trọng sự khác biệt và hỗ trợ nhau hoàn thành mục tiêu chung.</p></div></div></section>
+<section id="members"><h2><span>Thành viên</span></h2><p class="muted">Nhấn vào ảnh để xem thông tin chi tiết.</p><div class="masonry"><button class="item tape" data-m="0"><img src="assets/tv1.jpg" width="1130" height="1280" alt="Ảnh Nguyễn Hải Anh" loading=lazy><h3>Nguyễn Hải Anh</h3><div class="muted">Thành viên</div></button><button class="item tape" data-m="1"><img src="assets/tv2.jpg" width="381" height="600" alt="Ảnh Tô Minh Cường" loading=lazy><h3>Tô Minh Cường</h3><div class="muted">Thành viên</div></button><button class="item tape" data-m="2"><img src="assets/tv3.jpg" width="720" height="1280" alt="Ảnh Trần Đức Dương" loading=lazy><h3>Trần Đức Dương</h3><div class="muted">Thành viên</div></button><button class="item tape" data-m="3"><img src="assets/tv4.jpg" width="400" height="600" alt="Ảnh Nguyễn Trí Hiếu" loading=lazy><h3>Nguyễn Trí Hiếu</h3><div class="muted">Nhóm trưởng</div></button><button class="item tape" data-m="4"><img src="assets/tv5.jpg" width="1280" height="853" alt="Ảnh Trần Võ Sông Hương" loading=lazy><h3>Trần Võ Sông Hương</h3><div class="muted">Thành viên</div></button><button class="item tape" data-m="5"><img src="assets/tv6.jpg" width="1080" height="1080" alt="Ảnh Bùi Đỗ Duy Khang" loading=lazy><h3>Bùi Đỗ Duy Khang</h3><div class="muted">Thành viên</div></button></div></section>
+<section id="moments"><h2><span>Khoảnh khắc trên lớp</span></h2><p class="muted">Kéo, vuốt hoặc dùng nút để xem. Nhấn vào ảnh để phóng lớn.</p><div class="track" id="track" tabindex="0"><button class="slide tape" data-a="0"><img src="assets/xay-cau.jpg" width="1600" height="1600" alt="Hoạt động Xây cầu" draggable=false><div>Xây cầu</div></button><button class="slide tape" data-a="1"><img src="assets/tha-trung.jpg" width="1600" height="1600" alt="Hoạt động Thả trứng" draggable=false><div>Thả trứng</div></button></div><div class="ctrl"><button class="btn" id="prev">← Trước</button><button class="btn" id="next">Sau →</button></div></section>
+<section id="outputs"><h2><span>Sản phẩm trên lớp</span></h2><div class="masonry"><button class="item tape" data-p="0"><img src="assets/xay-cau.jpg" width="1600" height="1600" alt="Cầu giấy" loading=lazy><h3>Cầu giấy</h3><div class="muted">Sản phẩm từ hoạt động Xây cầu</div></button><button class="item tape" data-p="1"><img src="assets/tha-trung.jpg" width="1600" height="1600" alt="Mô hình thả trứng" loading=lazy><h3>Mô hình thả trứng</h3><div class="muted">Sản phẩm từ hoạt động Thả trứng</div></button></div></section>
+<section id="record"><h2><span>Biên bản thành lập</span></h2><div class="box doc"><h3>Biên bản thành lập nhóm</h3><a class="btn" id="pdf" href="assets/bien-ban-thanh-lap-nhom.pdf" target="_blank" rel="noopener">Mở / tải PDF</a></div><div class="pages" tabindex="0"><img src="assets/bb-1.jpg" width="910" height="1287" alt="Biên bản trang 1" loading=lazy><img src="assets/bb-2.jpg" width="910" height="1287" alt="Biên bản trang 2" loading=lazy><img src="assets/bb-3.jpg" width="910" height="1287" alt="Biên bản trang 3" loading=lazy><img src="assets/bb-4.jpg" width="910" height="1287" alt="Biên bản trang 4" loading=lazy><img src="assets/bb-5.jpg" width="910" height="1287" alt="Biên bản trang 5" loading=lazy></div></section>
+</main><footer><div class="wrap">Nhóm UNIQUE · Môn Kỹ năng mềm · HCMUS</div></footer>
+<dialog id="dlg" aria-labelledby="dt"><div class="ctrl"><button class="btn" id="close">Đóng</button></div><div class="detail" id="body"></div></dialog>
+<script>
+const D={"mem": [{"name": "Nguyễn Hải Anh", "role": "Thành viên", "bio": ["Xin chào! Tôi là Nguyễn Hải Anh, hiện đang theo học ngành Công nghệ thông tin tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Tôi là người có tính cách hướng nội, yêu thích các sản phẩm công nghệ và luôn dành sự quan tâm đặc biệt đến những xu hướng, ứng dụng mới trong lĩnh vực này. Tôi có thế mạnh về công nghệ, đồng thời luôn chủ động học hỏi và trau dồi kiến thức để hoàn thiện bản thân.", "Hiện tại, tôi là thành viên của nhóm Unique. Tôi mong muốn được học hỏi, chia sẻ kinh nghiệm và phối hợp cùng các thành viên để xây dựng một môi trường làm việc nhóm tích cực, năng động và hiệu quả. Trong tương lai, tôi đặt mục tiêu trở thành nhà phát triển phần mềm (Software Developer). Vì vậy, tôi luôn nỗ lực phát triển kiến thức chuyên môn, nâng cao kỹ năng và tích lũy kinh nghiệm để từng bước hiện thực hóa mục tiêu nghề nghiệp của mình."], "id": "26127022", "mail": "nhanh2618@clc.fitus.edu.vn", "src": "assets/tv1.jpg", "w": 1130, "h": 1280}, {"name": "Tô Minh Cường", "role": "Thành viên", "bio": ["Xin chào! Tôi là Tô Minh Cường, hiện đang theo học ngành Công nghệ thông tin (chương trình tăng cường tiếng Anh) tại Trường Đại học Khoa học tự nhiên, ĐHQG-HCM. Tôi là người khá hướng nội, đôi khi rụt rè và hay lo lắng, yêu thích máy tính, âm nhạc và quan tâm đến lĩnh vực công nghệ. Tôi vẫn đang trong quá trình khám phá thế mạnh của bản thân và luôn mong muốn học hỏi, hoàn thiện bản thân thông qua những trải nghiệm mới.", "Hiện tại, tôi là thành viên của nhóm Unique. Tôi mong muốn được học hỏi, chia sẻ kinh nghiệm và cùng các thành viên xây dựng một môi trường làm việc nhóm tích cực. Trong tương lai, tôi hướng đến mục tiêu đạt được thành công về tài chính và trở thành người có chuyên môn vững vàng trong lĩnh vực mình theo đuổi, đồng thời không ngừng phát triển bản thân trên con đường học tập cũng như sự nghiệp."], "id": "26127061", "mail": "tmcuong2635@clc.fitus.edu.vn", "src": "assets/tv2.jpg", "w": 381, "h": 600}, {"name": "Trần Đức Dương", "role": "Thành viên", "bio": ["Xin chào! Tôi là Trần Đức Dương, hiện đang theo học ngành Công nghệ thông tin (chương trình tăng cường tiếng Anh) tại Trường Đại học Khoa học tự nhiên, ĐHQG-HCM. Tôi là người cởi mở và năng động, yêu thích về công nghệ và quan tâm đến lĩnh vực công nghệ đặc biệt liên quan đến Data và AI. Tôi có thế mạnh về phân tích, giải quyết vấn đề về số liệu và luôn mong muốn học hỏi, hoàn thiện bản thân thông qua những trải nghiệm mới.", "Hiện tại, tôi là thành viên của nhóm Unique. Tôi mong muốn được học hỏi, chia sẻ kinh nghiệm và cùng các thành viên xây dựng một môi trường làm việc nhóm tích cực. Trong tương lai, tôi hướng đến mục tiêu trở thành Data engineer và không ngừng phát triển bản thân trên con đường học tập cũng như sự nghiệp."], "id": "26127097", "mail": "tdduong2619@clc.fitus.edu.vn", "src": "assets/tv3.jpg", "w": 720, "h": 1280}, {"name": "Nguyễn Trí Hiếu", "role": "Nhóm trưởng", "bio": ["Xin chào! Tôi là Nguyễn Trí Hiếu, hiện đang theo học ngành Công nghệ thông tin (chương trình tăng cường tiếng Anh) tại Trường Đại học Khoa học Tự nhiên, ĐHQG-HCM. Tôi là người hướng ngoại, tự tin và hòa đồng, yêu thích ngủ, khám phá và trải nghiệm những điều mới mẻ. Tôi vẫn đang trong quá trình khám phá thế mạnh của bản thân và luôn mong muốn học hỏi, hoàn thiện mình thông qua những trải nghiệm mới.", "Hiện tại, tôi là nhóm trưởng siêu đẹp trai của nhóm Unique. Tôi mong muốn được học hỏi, chia sẻ kinh nghiệm và cùng các thành viên xây dựng một môi trường làm việc nhóm tích cực, sáng tạo và hiệu quả. Trong tương lai, tôi hướng đến mục tiêu giàu có và nổi tiếng, đồng thời không ngừng phát triển bản thân trên con đường học tập cũng như sự nghiệp."], "id": "26127125", "mail": "nthieu2629@clc.fitus.edu.vn", "src": "assets/tv4.jpg", "w": 400, "h": 600}, {"name": "Trần Võ Sông Hương", "role": "Thành viên", "bio": ["Xin chào! Tôi là Trần Võ Sông Hương, hiện đang theo học ngành Công nghệ thông tin (chương trình tăng cường tiếng Anh) tại Trường Đại học Khoa học tự nhiên, ĐHQG-HCM. Tôi là người khá hướng nội, yêu thích khám phá những điều mới mẻ và quan tâm đến lĩnh vực giảng dạy và nghiên cứu. Tôi có thế mạnh về Toán học và luôn mong muốn mở rộng kiến thức, phát triển năng lực bản thân thông qua những trải nghiệm mới.", "Hiện tại, tôi là thành viên của nhóm Unique. Tôi mong muốn được học hỏi, chia sẻ kinh nghiệm và cùng các thành viên xây dựng một môi trường làm việc nhóm tích cực, nơi mọi người có thể hỗ trợ và phát triển cùng nhau. Trong tương lai, tôi hướng đến mục tiêu trở thành giảng viên đại học, đồng thời không ngừng trau dồi kiến thức chuyên môn và hoàn thiện bản thân trên con đường học tập cũng như sự nghiệp."], "id": "26127159", "mail": "tvshuong2629@clc.fitus.edu.vn", "src": "assets/tv5.jpg", "w": 1280, "h": 853}, {"name": "Bùi Đỗ Duy Khang", "role": "Thành viên", "bio": ["Xin chào! Tôi là Bùi Đỗ Duy Khang, hiện đang theo học ngành Công nghệ thông tin (chương trình tăng cường tiếng Anh) tại Trường Đại học Khoa học tự nhiên, ĐHQG-HCM. Tôi là người khá hướng nội, yêu thích lập trình và quan tâm đến lĩnh vực phát triển phần mềm. Tôi luôn sẵn sàng tiếp thu kiến thức mới, rèn luyện tư duy logic và hoàn thiện bản thân thông qua những trải nghiệm thực tế.", "Hiện tại, tôi là thành viên của nhóm Unique. Tôi mong muốn được học hỏi, chia sẻ kinh nghiệm và cùng các thành viên xây dựng một môi trường làm việc nhóm tích cực, nơi mọi người có thể hỗ trợ và phát triển cùng nhau. Trong tương lai, tôi hướng đến mục tiêu trở thành IT Consultant, đồng thời không ngừng trau dồi kiến thức chuyên môn, nâng cao các kỹ năng cần thiết và phát triển bản thân trên con đường học tập cũng như sự nghiệp."], "id": "26127194", "mail": "bddkhang2633@clc.fitus.edu.vn", "src": "assets/tv6.jpg", "w": 1080, "h": 1080}], "act": [{"name": "Xây cầu", "product": "Cầu giấy", "src": "assets/xay-cau.jpg", "w": 1600, "h": 1600}, {"name": "Thả trứng", "product": "Mô hình thả trứng", "src": "assets/tha-trung.jpg", "w": 1600, "h": 1600}]};
+const $=i=>document.getElementById(i);let moved=false;
+function show(o,title,text){$('body').innerHTML=`<div><img src="${o.src}" alt="${title}"></div><div><h2 id="dt">${title}</h2>${text}</div>`;$('dlg').showModal()}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=D.mem[b.dataset.m];show(m,m.name,`<p><b>${m.role}</b></p>`+m.bio.map(p=>`<p>${p}</p>`).join('')+`<p><b>MSSV:</b> ${m.id}<br><b>Email:</b> ${m.mail}</p>`)});
+document.querySelectorAll('[data-a],[data-p]').forEach(b=>b.onclick=()=>{if(moved)return;const p=b.dataset.p!==undefined,a=D.act[p?b.dataset.p:b.dataset.a];show(a,p?a.product:a.name,p?`<p>Sản phẩm từ hoạt động ${a.name}</p>`:'')});
+$('close').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+const t=$('track'),go=d=>t.scrollBy({left:d*Math.min(360,t.clientWidth),behavior:'smooth'});
+$('prev').onclick=()=>go(-1);$('next').onclick=()=>go(1);
+t.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}if(e.key==='ArrowRight'){e.preventDefault();go(1)}};
+let x=null,s=0;
+t.onpointerdown=e=>{moved=false;if(e.pointerType==='mouse'){x=e.clientX;s=t.scrollLeft}};
+addEventListener('pointermove',e=>{if(x===null)return;const d=e.clientX-x;if(Math.abs(d)>5){moved=true;t.classList.add('drag')}t.scrollLeft=s-d});
+addEventListener('pointerup',()=>{x=null;t.classList.remove('drag');setTimeout(()=>moved=false)});
+</script>
+</body>
+</html>
