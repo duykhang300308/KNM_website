@@ -28,7 +28,8 @@ const card=(h,p)=>`<div class="box"><h3>${h}</h3><p>${p}</p></div>`;
 const html=`<section id="project"><h2><span>Đồ án Headgear VR</span></h2>
 <p>Dự án giáo dục an toàn giao thông cho học sinh THCS và THPT, kết hợp thực tế ảo (VR) và trí tuệ nhân tạo (AI).</p>
 <div class="steps">${card('Nhập vai 3D','Trải nghiệm tình huống giao thông giả lập trong điều kiện được kiểm soát.')}${card('AI hướng dẫn','Phân tích hành vi, chỉ ra lỗi và gợi ý cách xử lý an toàn hơn.')}${card('Cảnh báo tức thời','Báo ngay lỗi như vượt đèn đỏ để người học rút kinh nghiệm.')}</div>
-<div class="ctrl" style="justify-content:flex-start;flex-wrap:wrap">${file('slide-headgear-vr.pptx','Slide thuyết trình')}${file('bao-cao-do-an.docx','Cuốn báo cáo')}<a class="btn" href="${GANTT_LINK}" target="_blank" rel="noopener">Xem Gantt Chart</a></div></section>`;
+<div class="ctrl" style="justify-content:flex-start;flex-wrap:wrap">${file('slide-headgear-vr.pptx','Slide thuyết trình')}${file('bao-cao-do-an.docx','Cuốn báo cáo')}<a class="btn" href="${GANTT_LINK}" target="_blank" rel="noopener">Xem Gantt Chart</a></div></section>
+<section id="video"><h2><span>Video trình bày sản phẩm</span></h2><iframe src="https://www.youtube-nocookie.com/embed/zGttj1--JCA" title="Video giới thiệu sản phẩm Headgear VR" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;border:2px solid var(--ink);margin:0 0 20px"></iframe><a class="btn" style="display:inline-block" href="https://www.youtube.com/watch?v=zGttj1--JCA" target="_blank" rel="noopener">Xem trên YouTube</a></section>`;
 const meetings=`<h3>Biên bản họp</h3>${W.map(w=>`<details><summary>Tuần ${w.w}</summary><ul>${w.g.map(g=>`<li>${g}</li>`).join('')}</ul>${file(`bien-ban-tuan-${w.w}.docx`,'Xem biên bản')}</details>`).join('')}`;
 const rec=document.getElementById('record');
 rec.querySelector('h2 span').textContent='Hồ sơ nhóm';
@@ -36,5 +37,5 @@ rec.insertAdjacentHTML('beforebegin',html);
 rec.insertAdjacentHTML('beforeend',`<div style="margin-top:24px">${meetings}</div>`);
 const link=document.querySelector('nav a[href="#record"]');
 link.textContent='Hồ sơ nhóm';
-link.insertAdjacentHTML('beforebegin','<a href="#project">Đồ án</a>');
+link.insertAdjacentHTML('beforebegin','<a href="#project">Đồ án</a><a href="#video">Video</a>');
 })();
